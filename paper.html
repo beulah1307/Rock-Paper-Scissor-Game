@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors Game</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #676ee7, #8f94fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .game-container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 350px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:scale(0.9);}
+      to {opacity:1; transform:scale(1);}
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    .choices {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+    .choice {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .choice:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.3);
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+    .result {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      min-height: 40px;
+    }
+    .scoreboard {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      background: rgba(0,0,0,0.2);
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      margin-top: 25px;
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <h1>Rock ✊ Paper ✋ Scissors ✌️</h1>
+  <div class="choices">
+    <div class="choice" data-choice="rock">✊</div>
+    <div class="choice" data-choice="paper">✋</div>
+    <div class="choice" data-choice="scissors">✌️</div>
+  </div>
+  <div class="result" id="result">Make your move!</div>
+  <div class="scoreboard">
+    <div>👤 You: <span id="user-score">0</span></div>
+    <div>🤖 Bot: <span id="comp-score">0</span></div>
+  </div>
+  <button id="reset">Restart Game</button>
+</div>
+
+<script>
+  const choices = document.querySelectorAll('.choice');
+  const result = document.getElementById('result');
+  const userScoreEl = document.getElementById('user-score');
+  const compScoreEl = document.getElementById('comp-score');
+  const resetBtn = document.getElementById('reset');
+
+  let userScore = 0;
+  let compScore = 0;
+  const scoreLimit = 5;
+  const options = ['rock', 'paper', 'scissors'];
+  let gameOver = false;
+
+  choices.forEach(choice => {
+    choice.addEventListener('click', () => {
+      if (gameOver) return;
+
+      const userChoice = choice.getAttribute('data-choice');
+      const compChoice = options[Math.floor(Math.random() * 3)];
+      playGame(userChoice, compChoice);
+    });
+  });
+
+  function playGame(user, comp) {
+    if (user === comp) {
+      result.textContent = `🤝 It's a draw! You both chose ${user}.`;
+      result.style.color = "#ffeaa7";
+    } else if (
+      (user === 'rock' && comp === 'scissors') ||
+      (user === 'paper' && comp === 'rock') ||
+      (user === 'scissors' && comp === 'paper')
+    ) {
+      userScore++;
+      userScoreEl.textContent = userScore;
+      result.textContent = `✅ You win! ${user} beats ${comp}.`;
+      result.style.color = "#00b894";
+    } else {
+      compScore++;
+      compScoreEl.textContent = compScore;
+      result.textContent = `❌ You lose! ${comp} beats ${user}.`;
+      result.style.color = "#d63031";
+    }
+
+    if (userScore === scoreLimit || compScore === scoreLimit) {
+      gameOver = true;
+      if (userScore === scoreLimit) {
+        result.textContent = "🎉 Congratulations! You won the game!";
+        result.style.color = "#00ff99";
+      } else {
+        result.textContent = "😢 Oops! The bot won the game!";
+        result.style.color = "#ff7675";
+      }
+    }
+  }
+
+  resetBtn.addEventListener('click', () => {
+    userScore = 0;
+    compScore = 0;
+    gameOver = false;
+    userScoreEl.textContent = '0';
+    compScoreEl.textContent = '0';
+    result.textContent = 'Make your move!';
+    result.style.color = '#fff';
+  });
+</script>
+
+</body>
+</html>
